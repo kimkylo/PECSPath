@@ -1,7 +1,17 @@
-2026/05/22-05:51:56.316 288c Reusing MANIFEST C:\Users\Hakimie\AppData\Local\Temp\flutter_tools.86279c2a\flutter_tools_chrome_device.bcd52634\Default\WebStorage\2\IndexedDB\indexeddb.leveldb/MANIFEST-000001
-2026/05/22-05:51:56.321 288c Recovering log #3
-2026/05/22-05:51:56.324 288c Reusing old log C:\Users\Hakimie\AppData\Local\Temp\flutter_tools.86279c2a\flutter_tools_chrome_device.bcd52634\Default\WebStorage\2\IndexedDB\indexeddb.leveldb/000003.log 
-2026/05/22-05:51:57.824 4084 Level-0 table #5: started
-2026/05/22-05:51:57.834 4084 Level-0 table #5: 11462 bytes OK
-2026/05/22-05:51:57.840 4084 Delete type=0 #3
-2026/05/22-05:51:57.841 2bb4 Manual compaction at level-0 from '\x00\x02\x00\x00\x00' @ 72057594037927935 : 1 .. '\x00\x03\x00\x00\x00' @ 0 : 0; will stop at (end)
+2026/06/10-02:23:24.865 5138 Reusing MANIFEST C:\Users\Hakimie\AppData\Local\Temp\flutter_tools.886293c4\flutter_tools_chrome_device.287b12b6\Default\WebStorage\2\IndexedDB\indexeddb.leveldb/MANIFEST-000001
+2026/06/10-02:23:24.881 5138 Recovering log #7
+2026/06/10-02:23:24.883 5138 Reusing old log C:\Users\Hakimie\AppData\Local\Temp\flutter_tools.886293c4\flutter_tools_chrome_device.287b12b6\Default\WebStorage\2\IndexedDB\indexeddb.leveldb/000007.log 
+2026/06/10-02:23:24.885 5138 Delete type=0 #3
+2026/06/10-02:23:24.885 5138 Delete type=0 #4
+2026/06/10-02:23:24.885 5138 Delete type=2 #5
+2026/06/10-02:23:24.987 5138 Level-0 table #12: started
+2026/06/10-02:23:24.999 5138 Level-0 table #12: 12863 bytes OK
+2026/06/10-02:23:25.005 5138 Delete type=0 #7
+2026/06/10-02:23:25.011 3d34 Manual compaction at level-0 from '\x00\x04\x00\x00\x00' @ 72057594037927935 : 1 .. '\x00\x05\x00\x00\x00' @ 0 : 0; will stop at (end)
+2026/06/10-02:23:25.011 3d34 Manual compaction at level-1 from '\x00\x04\x00\x00\x00' @ 72057594037927935 : 1 .. '\x00\x05\x00\x00\x00' @ 0 : 0; will stop at '\x00\x05\x00\x00\xc8\x11\x00L\x00o\x00g\x00s\x00R\x00e\x00q\x00u\x00e\x00s\x00t\x00s\x00S\x00t\x00o\x00r\x00e' @ 557 : 1
+2026/06/10-02:23:25.012 3d34 Compacting 1@1 + 1@2 files
+2026/06/10-02:23:25.037 3d34 Generated table #13@1: 40 keys, 1061 bytes
+2026/06/10-02:23:25.037 3d34 Compacted 1@1 + 1@2 files => 1061 bytes
+2026/06/10-02:23:25.043 3d34 compacted to: files[ 0 0 1 0 0 0 0 ]
+2026/06/10-02:23:25.045 3d34 Delete type=2 #12
+2026/06/10-02:23:25.046 3d34 Manual compaction at level-1 from '\x00\x05\x00\x00\xc8\x11\x00L\x00o\x00g\x00s\x00R\x00e\x00q\x00u\x00e\x00s\x00t\x00s\x00S\x00t\x00o\x00r\x00e' @ 557 : 1 .. '\x00\x05\x00\x00\x00' @ 0 : 0; will stop at (end)

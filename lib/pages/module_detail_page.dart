@@ -1,27 +1,61 @@
 import 'package:flutter/material.dart';
-import 'package:youtube_player_flutter/youtube_player_flutter.dart';
+import 'package:video_player/video_player.dart';
+
 import '../utils/app_text.dart';
 import '../widgets/language_toggle_button.dart';
 
-class ModuleDetailPage extends StatelessWidget {
+class ModuleDetailPage extends StatefulWidget {
   final String title;
   final String content;
   final String? imagePath;
-  final String? videoUrl;
+  final String? videoPath;
 
   const ModuleDetailPage({
     super.key,
     required this.title,
     required this.content,
     this.imagePath,
-    this.videoUrl,
+    this.videoPath,
   });
 
+  @override
+  State<ModuleDetailPage> createState() => _ModuleDetailPageState();
+}
+
+class _ModuleDetailPageState extends State<ModuleDetailPage> {
+  VideoPlayerController? _videoController;
+  bool _isVideoReady = false;
+
   List<String> get paragraphs {
-    return content
+    return widget.content
         .split('\n\n')
         .where((text) => text.trim().isNotEmpty)
         .toList();
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    setupVideo();
+  }
+
+  void setupVideo() {
+    if (widget.videoPath == null || widget.videoPath!.isEmpty) return;
+
+    _videoController = VideoPlayerController.asset(widget.videoPath!)
+      ..initialize().then((_) {
+        if (!mounted) return;
+
+        setState(() {
+          _isVideoReady = true;
+        });
+      });
+  }
+
+  @override
+  void dispose() {
+    _videoController?.dispose();
+    super.dispose();
   }
 
   Widget buildLanguageButton() {
@@ -58,7 +92,7 @@ class ModuleDetailPage extends StatelessWidget {
         ),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF0A5ED7).withValues(alpha: 0.22),
+            color: const Color(0xFF0A5ED7).withOpacity(0.22),
             blurRadius: 20,
             offset: const Offset(0, 10),
           ),
@@ -74,7 +108,7 @@ class ModuleDetailPage extends StatelessWidget {
           ),
           const SizedBox(height: 14),
           Text(
-            title,
+            widget.title,
             style: const TextStyle(
               color: Colors.white,
               fontSize: 25,
@@ -101,7 +135,7 @@ class ModuleDetailPage extends StatelessWidget {
   }
 
   Widget buildModuleImage() {
-    if (imagePath == null || imagePath!.isEmpty) {
+    if (widget.imagePath == null || widget.imagePath!.isEmpty) {
       return const SizedBox.shrink();
     }
 
@@ -117,7 +151,7 @@ class ModuleDetailPage extends StatelessWidget {
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.06),
+            color: Colors.black.withOpacity(0.06),
             blurRadius: 14,
             offset: const Offset(0, 6),
           ),
@@ -126,32 +160,37 @@ class ModuleDetailPage extends StatelessWidget {
       child: ClipRRect(
         borderRadius: BorderRadius.circular(18),
         child: Image.asset(
-          imagePath!,
+          widget.imagePath!,
           fit: BoxFit.contain,
         ),
       ),
     );
   }
 
-  Widget buildYoutubeVideo() {
-    if (videoUrl == null || videoUrl!.isEmpty) {
+  Widget buildLocalVideo() {
+    if (_videoController == null) {
       return const SizedBox.shrink();
     }
 
-    final videoId = YoutubePlayer.convertUrlToId(videoUrl!);
-
-    if (videoId == null) {
-      return const SizedBox.shrink();
+    if (!_isVideoReady) {
+      return Container(
+        width: double.infinity,
+        height: 220,
+        margin: const EdgeInsets.only(bottom: 18),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(24),
+          border: Border.all(
+            color: const Color(0xFFE3F0FF),
+          ),
+        ),
+        child: const Center(
+          child: CircularProgressIndicator(
+            color: Color(0xFF0A5ED7),
+          ),
+        ),
+      );
     }
-
-    final YoutubePlayerController controller = YoutubePlayerController(
-      initialVideoId: videoId,
-      flags: const YoutubePlayerFlags(
-        autoPlay: false,
-        mute: false,
-        enableCaption: true,
-      ),
-    );
 
     return Container(
       width: double.infinity,
@@ -165,19 +204,94 @@ class ModuleDetailPage extends StatelessWidget {
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.06),
+            color: Colors.black.withOpacity(0.06),
             blurRadius: 14,
             offset: const Offset(0, 6),
           ),
         ],
       ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(18),
-        child: YoutubePlayer(
-          controller: controller,
-          showVideoProgressIndicator: true,
-          progressIndicatorColor: const Color(0xFF0A5ED7),
-        ),
+      child: Column(
+        children: [
+          Text(
+            AppText.t('Video Simulasi', 'Simulation Video'),
+            style: const TextStyle(
+              fontSize: 20,
+              fontWeight: FontWeight.w900,
+              color: Color(0xFF002B6B),
+            ),
+          ),
+          const SizedBox(height: 12),
+
+          ClipRRect(
+            borderRadius: BorderRadius.circular(18),
+            child: AspectRatio(
+              aspectRatio: _videoController!.value.aspectRatio,
+              child: VideoPlayer(_videoController!),
+            ),
+          ),
+
+          const SizedBox(height: 12),
+
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              ElevatedButton.icon(
+                onPressed: () {
+                  setState(() {
+                    if (_videoController!.value.isPlaying) {
+                      _videoController!.pause();
+                    } else {
+                      _videoController!.play();
+                    }
+                  });
+                },
+                icon: Icon(
+                  _videoController!.value.isPlaying
+                      ? Icons.pause_rounded
+                      : Icons.play_arrow_rounded,
+                ),
+                label: Text(
+                  _videoController!.value.isPlaying
+                      ? AppText.t('Jeda', 'Pause')
+                      : AppText.t('Main', 'Play'),
+                ),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: const Color(0xFF0A5ED7),
+                  foregroundColor: Colors.white,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 18,
+                    vertical: 12,
+                  ),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 12),
+              ElevatedButton.icon(
+                onPressed: () {
+                  _videoController!.seekTo(Duration.zero);
+                  _videoController!.pause();
+
+                  setState(() {});
+                },
+                icon: const Icon(Icons.replay_rounded),
+                label: Text(AppText.t('Ulang', 'Replay')),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: const Color(0xFFEAF4FF),
+                  foregroundColor: const Color(0xFF0A5ED7),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 18,
+                    vertical: 12,
+                  ),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ],
       ),
     );
   }
@@ -194,7 +308,7 @@ class ModuleDetailPage extends StatelessWidget {
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.05),
+            color: Colors.black.withOpacity(0.05),
             blurRadius: 14,
             offset: const Offset(0, 6),
           ),
@@ -299,14 +413,11 @@ class ModuleDetailPage extends StatelessWidget {
               children: [
                 buildHeader(),
                 const SizedBox(height: 22),
-
                 buildModuleImage(),
-                buildYoutubeVideo(),
-
+                buildLocalVideo(),
                 ...paragraphs.asMap().entries.map(
                       (entry) => buildParagraphCard(entry.value, entry.key),
                 ),
-
                 buildTipCard(),
                 const SizedBox(height: 14),
               ],

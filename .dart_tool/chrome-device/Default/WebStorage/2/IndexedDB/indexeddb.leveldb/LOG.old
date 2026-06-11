@@ -1,2 +1,15 @@
-2026/05/22-05:30:05.830 4414 Creating DB C:\Users\Hakimie\AppData\Local\Temp\flutter_tools.e6410943\flutter_tools_chrome_device.7c326475\Default\WebStorage\2\IndexedDB\indexeddb.leveldb since it was missing.
-2026/05/22-05:30:05.878 4414 Reusing MANIFEST C:\Users\Hakimie\AppData\Local\Temp\flutter_tools.e6410943\flutter_tools_chrome_device.7c326475\Default\WebStorage\2\IndexedDB\indexeddb.leveldb/MANIFEST-000001
+2026/06/10-01:56:48.703 4c0 Reusing MANIFEST C:\Users\Hakimie\AppData\Local\Temp\flutter_tools.7e02bbbd\flutter_tools_chrome_device.e2c8f1c6\Default\WebStorage\2\IndexedDB\indexeddb.leveldb/MANIFEST-000001
+2026/06/10-01:56:48.703 4c0 Recovering log #4
+2026/06/10-01:56:48.704 4c0 Reusing old log C:\Users\Hakimie\AppData\Local\Temp\flutter_tools.7e02bbbd\flutter_tools_chrome_device.e2c8f1c6\Default\WebStorage\2\IndexedDB\indexeddb.leveldb/000004.log 
+2026/06/10-01:56:48.705 4c0 Delete type=0 #3
+2026/06/10-01:56:48.800 2070 Level-0 table #8: started
+2026/06/10-01:56:48.810 2070 Level-0 table #8: 9235 bytes OK
+2026/06/10-01:56:48.815 2070 Delete type=0 #4
+2026/06/10-01:56:48.817 3a50 Manual compaction at level-0 from '\x00\x03\x00\x00\x00' @ 72057594037927935 : 1 .. '\x00\x04\x00\x00\x00' @ 0 : 0; will stop at (end)
+2026/06/10-01:56:48.818 3a50 Manual compaction at level-1 from '\x00\x03\x00\x00\x00' @ 72057594037927935 : 1 .. '\x00\x04\x00\x00\x00' @ 0 : 0; will stop at '\x00\x04\x00\x00\xc8\x11\x00L\x00o\x00g\x00s\x00R\x00e\x00q\x00u\x00e\x00s\x00t\x00s\x00S\x00t\x00o\x00r\x00e' @ 362 : 1
+2026/06/10-01:56:48.819 3a50 Compacting 1@1 + 1@2 files
+2026/06/10-01:56:48.836 3a50 Generated table #9@1: 40 keys, 1058 bytes
+2026/06/10-01:56:48.836 3a50 Compacted 1@1 + 1@2 files => 1058 bytes
+2026/06/10-01:56:48.839 3a50 compacted to: files[ 0 0 1 0 0 0 0 ]
+2026/06/10-01:56:48.840 3a50 Delete type=2 #8
+2026/06/10-01:56:48.840 3a50 Manual compaction at level-1 from '\x00\x04\x00\x00\xc8\x11\x00L\x00o\x00g\x00s\x00R\x00e\x00q\x00u\x00e\x00s\x00t\x00s\x00S\x00t\x00o\x00r\x00e' @ 362 : 1 .. '\x00\x04\x00\x00\x00' @ 0 : 0; will stop at (end)
